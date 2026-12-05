@@ -1,0 +1,79 @@
+{
+  "name": "@team-mirae/superpos",
+  "version": "0.1.0",
+  "description": "Mirae Research's React/TypeScript UI framework: everything visible, nothing modal.",
+  "license": "MIT",
+  "author": "Mirae Research",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/team-mirae/superpos.git"
+  },
+  "homepage": "https://github.com/team-mirae/superpos#readme",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "import": "./dist/eslint/index.js"
+    },
+    "./superpos.css": "./dist/superpos.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "scripts": {
+    "brand:sync": "node scripts/brand-sync.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "css": "node scripts/build-css.mjs",
+    "build": "rm -rf dist && node scripts/build-css.mjs --check && tsc -p tsconfig.build.json && node scripts/build-css.mjs --out dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "playground": "vite playground --config playground/vite.config.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "eslint": ">=9",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "lucide-static": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "design-system",
+    "mirae-research"
+  ]
+}
